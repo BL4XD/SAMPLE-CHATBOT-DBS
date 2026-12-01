@@ -1,0 +1,431 @@
+[quickhelp.html](https://github.com/user-attachments/files/35656666/quickhelp.html)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Bosco Quick Help AI</title>
+
+<style>
+  :root {
+    --blue: #2563eb;
+    --cyan: #06b6d4;
+    --navy: #10213d;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f0f8ff;
+    color: var(--navy);
+  }
+
+  header {
+    background: linear-gradient(120deg, #10213d, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 50px 15px;
+  }
+
+  main {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .school-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    margin: 15px 0;
+    box-shadow: 0 5px 20px #10213d12;
+  }
+
+  /* Floating robot */
+  #robot {
+    position: fixed;
+    left: 75%;
+    top: 68%;
+    z-index: 999;
+    width: 76px;
+    height: 76px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #06b6d4, #2563eb);
+    box-shadow: 0 0 25px #06b6d488;
+    color: white;
+    font-size: 39px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: left 2.5s ease, top 2.5s ease;
+  }
+
+  #robot::after {
+    content: "QUICK HELP";
+    position: absolute;
+    bottom: -24px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #10213d;
+    white-space: nowrap;
+  }
+
+  /* Chat window */
+  #chat {
+    position: fixed;
+    z-index: 1000;
+    right: 18px;
+    bottom: 22px;
+    width: min(350px, calc(100vw - 36px));
+    height: 440px;
+    max-height: 75vh;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px #10213d35;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+  }
+
+  #chat.open {
+    display: flex;
+  }
+
+  .chat-header {
+    background: linear-gradient(120deg, #10213d, #2563eb);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-header button {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
+  }
+
+  #messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #f7fbff;
+  }
+
+  .message {
+    padding: 11px;
+    border-radius: 13px;
+    margin-bottom: 10px;
+    max-width: 90%;
+    line-height: 1.45;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .bot {
+    background: #e0f7ff;
+    margin-right: auto;
+  }
+
+  .user {
+    background: #dbeafe;
+    margin-left: auto;
+  }
+
+  #quickButtons {
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  #quickButtons button {
+    background: white;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+    border-radius: 18px;
+    padding: 8px 10px;
+    cursor: pointer;
+  }
+
+  #chatForm {
+    display: flex;
+    padding: 10px;
+    gap: 7px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  #question {
+    min-width: 0;
+    flex: 1;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+  }
+
+  #chatForm button {
+    border: none;
+    color: white;
+    background: var(--blue);
+    padding: 10px 13px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .page-button {
+    background: var(--blue);
+    color: white;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #robot {
+      transition: none;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DON BOSCO SCHOOL AND JR COLLEGE BOISAR</h1>
+  <p>Welcome to our school website!</p>
+  <h2>Learn • Grow • Achieve</h2>
+</header>
+
+<main>
+  <section class="school-card">
+    <h2>Welcome to Don Bosco</h2>
+    <p>
+      We aim to provide quality education in a supportive
+      environment that encourages students to learn and grow.
+    </p>
+    <p>Meet our virtual assistant for quick school information!</p>
+  </section>
+
+  <section class="school-card">
+    <h2>Explore School Information</h2>
+
+    <button class="page-button"
+      data-help="admissions">Admissions</button>
+
+    <button class="page-button"
+      data-help="fees">Fee Structure</button>
+
+    <button class="page-button"
+      data-help="academics">Academics</button>
+
+    <button class="page-button"
+      data-help="facilities">Facilities</button>
+
+    <button class="page-button"
+      data-help="contact">Contact Office</button>
+  </section>
+</main>
+
+<!-- Floating robot -->
+<button id="robot" aria-label="Open Quick Help AI"
+  title="Click to talk to Quick Help AI">🤖</button>
+
+<!-- Chat window -->
+<div id="chat" role="dialog" aria-label="Quick Help chat">
+  <div class="chat-header">
+    <div>
+      <strong>🤖 Quick Help AI</strong><br>
+      <small>Don Bosco School Assistant</small>
+    </div>
+    <button id="closeChat" aria-label="Close chat">×</button>
+  </div>
+
+  <div id="messages" aria-live="polite"></div>
+
+  <div id="quickButtons">
+    <button data-help="admissions">🎓 Admissions</button>
+    <button data-help="fees">💰 Fees</button>
+    <button data-help="academics">📚 Academics</button>
+    <button data-help="facilities">🏫 Facilities</button>
+    <button data-help="contact">📞 Contact</button>
+  </div>
+
+  <form id="chatForm">
+    <input id="question" type="text"
+      placeholder="Ask me something..." autocomplete="off"
+      aria-label="Your question" required>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  const robot = document.getElementById("robot");
+  const chat = document.getElementById("chat");
+  const messages = document.getElementById("messages");
+  const form = document.getElementById("chatForm");
+  const question = document.getElementById("question");
+
+  // CHANGE THESE ANSWERS TO MATCH YOUR SCHOOL.
+  const answers = {
+    welcome:
+      "Hello! 👋 Welcome to Don Bosco School and Jr College Boisar. " +
+      "I am your Quick Help assistant. What would you like to know?",
+
+    admissions:
+      "Interested in joining Don Bosco? Please contact our school " +
+      "office for the current admission process, eligibility and " +
+      "required documents.",
+
+    fees:
+      "We aim to provide quality education at affordable fees. " +
+      "For the latest fee structure, please use the Contact section " +
+      "to get in touch with our school office staff.",
+
+    academics:
+      "Our school supports students in their academic learning. " +
+      "Please contact the school office for details about classes, " +
+      "subjects and the current academic programme.",
+
+    facilities:
+      "Would you like to know about our computer lab, library, " +
+      "sports or other facilities? Contact our school office for " +
+      "the latest information about available facilities.",
+
+    contact:
+      "For official information about admissions, fees or any " +
+      "school-related enquiry, please contact the school office. " +
+      "Add the verified school phone number and address to this " +
+      "answer when you are ready."
+  };
+
+  function addMessage(text, sender) {
+    const bubble = document.createElement("div");
+    bubble.className = "message " + sender;
+    bubble.textContent = text;
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function openChat() {
+    chat.classList.add("open");
+
+    // Hide the floating robot while the chat window is open.
+    robot.style.visibility = "hidden";
+    robot.style.pointerEvents = "none";
+
+    if (!messages.dataset.started) {
+      addMessage(answers.welcome, "bot");
+      messages.dataset.started = "yes";
+    }
+  }
+
+  function reply(topic) {
+    openChat();
+    addMessage(
+      topic.charAt(0).toUpperCase() + topic.slice(1),
+      "user"
+    );
+    addMessage(
+      answers[topic] || "Please contact our school office for help.",
+      "bot"
+    );
+  }
+
+  robot.addEventListener("click", () => {
+    if (chat.classList.contains("open")) {
+      chat.classList.remove("open");
+      robot.style.visibility = "visible";
+      robot.style.pointerEvents = "auto";
+    } else {
+      openChat();
+    }
+  });
+
+  document.getElementById("closeChat").addEventListener("click", () => {
+    chat.classList.remove("open");
+    robot.style.visibility = "visible";
+    robot.style.pointerEvents = "auto";
+  });
+
+  // All buttons marked data-help open the relevant answer.
+  document.querySelectorAll("[data-help]").forEach(button => {
+    button.addEventListener("click", () => {
+      reply(button.dataset.help);
+    });
+  });
+
+  // Simple keyword-based answers. This is not a real AI model yet.
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const text = question.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    question.value = "";
+
+    const q = text.toLowerCase();
+    let answer;
+
+    if (/\b(fee|fees|price|cost|payment)\b/.test(q)) {
+      answer = answers.fees;
+    } else if (/\b(admission|admissions|enroll|enrol)\b/.test(q)) {
+      answer = answers.admissions;
+    } else if (/\b(contact|phone|office|address)\b/.test(q)) {
+      answer = answers.contact;
+    } else if (/\b(academic|study|studies|subject|class|exam)\b/.test(q)) {
+      answer = answers.academics;
+    } else if (/\b(facility|facilities|lab|library|sports)\b/.test(q)) {
+      answer = answers.facilities;
+    } else if (/\b(hello|hi|hey|who are you)\b/.test(q)) {
+      answer = answers.welcome;
+    } else {
+      answer = "I am still learning about our school! Please choose " +
+        "one of the topics above or contact the school office for help.";
+    }
+
+    addMessage(answer, "bot");
+  });
+
+  // Robot flies to random safe positions in the visible screen.
+  // It pauses while the visitor is interacting with the chat.
+  let movementTimer;
+
+  function moveRobot() {
+    if (chat.classList.contains("open")) return;
+
+    const margin = 15;
+    const maxX = Math.max(margin, window.innerWidth - 91);
+    const maxY = Math.max(margin, window.innerHeight - 115);
+
+    robot.style.left =
+      (margin + Math.random() * (maxX - margin)) + "px";
+    robot.style.top =
+      (margin + Math.random() * (maxY - margin)) + "px";
+  }
+
+  function startFlying() {
+    clearInterval(movementTimer);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    movementTimer = setInterval(moveRobot, 4500);
+  }
+
+  startFlying();
+
+  window.addEventListener("resize", moveRobot);
+</script>
+
+</body>
+</html>
